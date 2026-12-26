@@ -68,12 +68,10 @@ export const TodoProvider = ({ children }) => {
         },
       });
     },
-    cancelEditTodo: () => {
+    cancelEditTodo: (id) => {
       dispatch({
         type: TODO_ACTIONS.CANCEL_EDIT,
-        payload: {
-          id,
-        },
+        payload: { id },
       });
     },
     setTodos: (id, text) => {
