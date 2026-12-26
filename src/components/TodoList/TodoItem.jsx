@@ -15,7 +15,12 @@ function TodoList() {
         <div>
             <button onClick={() => dispatch({
                 type: "ADD",
-                payload: { id: Date.now(), label: "Tâche" },
+                payload: {
+                    id: Date.now(),
+                    text: "Tâche",
+                    isEditing: false,
+                    completed: false
+                }
             })}>
                 Ajouter
             </button>
