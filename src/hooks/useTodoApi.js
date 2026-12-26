@@ -138,6 +138,43 @@ const useTodoApi = () => {
     }
   };
 
-  const deleteTodo = async (id) => {};
-  // TODO : Ajoutez les autres fonctions d'appels à l'API (voir la doc de l’API)
+  const deleteTodo = async (id) => {
+    try {
+      setError(null);
+
+      const response = await fetch(`${BASE_URL}/todos/${id}`, {
+        method: "DELETE",
+      });
+
+      if (!response.ok && response.status !== 404) {
+        throw new Error(`Erreur HTTP : ${response.status}`);
+      }
+
+      setTodos((prevTodos) =>
+        prevTodos.filter((todo) => todo.id !== id)
+      );
+
+      return id;
+
+    } catch (err) {
+      setError(err.message);
+      throw err;
+    }
+  };
+
+  // Récupérer les tâches au montage du hook
+  useEffect(() => {
+    fetchTodos();
+  }, []);
+
+  return {
+    todos,
+    setTodos,
+    loading,
+    error,
+    fetchTodos,
+    addTodo,
+    updateTodo,
+    deleteTodo,
+  };
 };
