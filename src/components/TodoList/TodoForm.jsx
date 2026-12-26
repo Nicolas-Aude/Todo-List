@@ -8,6 +8,8 @@ function TodoForm({ todo }) {
         if (inputText.trim().length === 0) {
             return;
         }
+        actions.addTodo(inputText.trim());
+        setInputText('');
         e.preventDefault();
     };
 }
