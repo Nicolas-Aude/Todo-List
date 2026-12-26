@@ -83,7 +83,61 @@ const useTodoApi = () => {
     }
   };
 
-  const updateTodo = async (id, updates) => {};
+  const updateTodo = async (id, updates) => {
+    try {
+      setError(null);
+
+      const response = await fetch(`${BASE_URL}/todos/${id}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          todo: updates.text,
+          completed: updates.completed,
+          userId: USER_ID,
+        }),
+      });
+
+      if (!response.ok && response.status !== 404) {
+        throw new Error(`Erreur HTTP : ${response.status}`);
+      }
+
+      let updatedTodo;
+
+      if (response.status === 404) {
+        updatedTodo = {
+          id,
+          ...updates,
+        };
+      } else {
+        const data = await response.json();
+
+        updatedTodo = {
+          id,
+          text: data.todo ?? updates.text,
+          completed: data.completed ?? updates.completed,
+          isEditing: false,
+          userId: data.userId ?? USER_ID,
+        };
+      }
+
+      setTodos((prevTodos) =>
+        prevTodos.map((todo) =>
+          todo.id === id
+            ? { ...todo, ...updatedTodo }
+            : todo
+        )
+      );
+
+      return updatedTodo;
+
+    } catch (err) {
+      setError(err.message);
+      throw err;
+    }
+  };
+
   const deleteTodo = async (id) => {};
   // TODO : Ajoutez les autres fonctions d'appels à l'API (voir la doc de l’API)
 };
