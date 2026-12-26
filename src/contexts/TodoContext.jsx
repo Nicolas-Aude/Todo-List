@@ -111,6 +111,18 @@ export const TodoProvider = ({ children }) => {
           return state.todos;
       }
     },
+    getStats: () => {
+      const total = state.todos.length;
+      const completed = state.todos.filter(
+        (todo) => todo.completed
+      ).length;
+      const active = total - completed;
+      return {
+        total,
+        active,
+        completed,
+      };
+    },
   };
 
   const value = {
