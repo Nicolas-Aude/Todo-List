@@ -8,7 +8,18 @@ import {
   USER_ID,
   useTodoApi,
 } from "../hooks/useTodoApi";
+
 const TodoContext = createContext();
+
+const {
+  todos: apiTodos,
+  loading: apiLoading,
+  error: apiError,
+  addTodo,
+  updateTodo,
+  deleteTodo,
+  refetch,
+} = useTodoApi();
 
 export const useTodoContext = () => {
   const context = useContext(TodoContext);
