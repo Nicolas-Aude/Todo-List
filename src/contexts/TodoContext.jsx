@@ -31,19 +31,15 @@ export const TodoProvider = ({ children }) => {
         },
       });
     },
-    updateTodo: (id,text) => {
+    updateTodo: (id, text) => {
       dispatch({
         type: TODO_ACTIONS.UPDATE,
         payload: {
-          payload: {
           id,
           text,
           isEditing: false,
-          completed: false,
-          },
-        }
+        },
       });
-      
     },
     deleteTodo: (id) => {
       dispatch({
