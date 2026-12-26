@@ -80,14 +80,12 @@ export const TodoProvider = ({ children }) => {
         payload: todos,
       });
     },
-    setFilter: () => {
+    setFilter: (filter) => {
       dispatch({
         type: TODO_ACTIONS.SET_FILTER,
-        payload: {
-          id,
-        },
+        payload: filter,
       });
-    }
+    },
     // TODO: Ajoutez les autres méthodes pour les actions définies dans le reducer
   };
 
