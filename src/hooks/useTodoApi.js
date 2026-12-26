@@ -161,8 +161,6 @@ const useTodoApi = () => {
       throw err;
     }
   };
-
-  // Récupérer les tâches au montage du hook
   useEffect(() => {
     fetchTodos();
   }, []);
@@ -178,3 +176,5 @@ const useTodoApi = () => {
     deleteTodo,
   };
 };
+
+export default useTodoApi;
