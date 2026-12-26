@@ -7,8 +7,74 @@ function TodoList() {
   const { state, actions, selectors } = useTodoContext();
   const todos = selectors.getTodos();
   const stats = selectors.getStats();
+  return (
+    <div className="todo-container">
 
-  return;
+      {/* Titre */}
+      <h1>Ma Todo List</h1>
+
+      {/* Statistiques */}
+      <div className="todo-stats">
+        <p>
+          {stats.completed} / {stats.total} tâches terminées
+
+          {stats.active > 0 && (
+            <> • {stats.active} restantes</>
+          )}
+        </p>
+      </div>
+
+      {/* Formulaire d'ajout */}
+      <TodoForm />
+
+      {/* Filtres */}
+      <div className="todo-filters">
+        <button
+          className={state.filter === "all" ? "active" : ""}
+          onClick={() => actions.setFilter("all")}
+        >
+          Toutes
+        </button>
+
+        <button
+          className={state.filter === "active" ? "active" : ""}
+          onClick={() => actions.setFilter("active")}
+        >
+          Actives
+        </button>
+
+        <button
+          className={state.filter === "completed" ? "active" : ""}
+          onClick={() => actions.setFilter("completed")}
+        >
+          Terminées
+        </button>
+      </div>
+
+      {/* Liste des tâches */}
+      <div className="todo-list">
+
+        {stats.total === 0 ? (
+          <div className="empty-state">
+            Aucune tâche pour le moment.
+          </div>
+        ) : todos.length === 0 ? (
+          <div className="empty-state">
+            Aucune tâche dans cette catégorie.
+          </div>
+        ) : (
+          <ul>
+            {todos.map((todo) => (
+              <TodoItem
+                key={todo.id}
+                todo={todo}
+              />
+            ))}
+          </ul>
+        )}
+
+      </div>
+    </div>
+  );
 }
-
 export default TodoList;
