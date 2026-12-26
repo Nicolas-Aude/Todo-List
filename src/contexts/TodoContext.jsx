@@ -86,6 +86,16 @@ export const TodoProvider = ({ children }) => {
         payload: filter,
       });
     },
+    saveTodo: (id, text) => {
+      dispatch({
+        type: TODO_ACTIONS.UPDATE,
+        payload: {
+          id,
+          text,
+          isEditing: false,
+        },
+      });
+    },
     // TODO: Ajoutez les autres méthodes pour les actions définies dans le reducer
   };
 
