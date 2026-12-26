@@ -74,13 +74,10 @@ export const TodoProvider = ({ children }) => {
         payload: { id },
       });
     },
-    setTodos: (id, text) => {
+    setTodos: (todos) => {
       dispatch({
         type: TODO_ACTIONS.SET_TODOS,
-        payload: {
-          id,
-          text,
-        },
+        payload: todos,
       });
     },
     setFilter: () => {
