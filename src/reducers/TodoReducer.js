@@ -7,6 +7,8 @@ export const TODO_ACTIONS = {
      CANCEL_EDIT: "CANCEL_EDIT",
      SET_TODOS: "SET_TODOS",
      SET_FILTER: "SET_FILTER",
+     SET_LOADING: "SET_LOADING",
+     SET_ERROR: "SET_ERROR",
      // etc.
 };
 
