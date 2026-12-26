@@ -3,5 +3,6 @@ import { useTodoContext } from "../../contexts/TodoContext";
 
 function TodoForm({ todo }) {
     const { actions } = useTodoContext();
+    const [inputText, setInputText] = useState('');
 }
 export default TodoForm;
