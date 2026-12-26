@@ -27,7 +27,10 @@ function TodoList() {
             <ul>
                 {state.todos.map((t) => (
                     <li key={t.id} onClick={() =>
-                        dispatch({ type: "REMOVE", id: t.id })}>
+                        dispatch({
+                            type: TODO_ACTIONS.DELETE,
+                            payload: { id: t.id }
+                        })}>
                         {t.label}
                     </li>
                 ))}
