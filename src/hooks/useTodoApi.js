@@ -38,7 +38,51 @@ const useTodoApi = () => {
     }
   };
 
-  const addTodo = async (text) => {};
+  const addTodo = async (text) => {
+    try {
+      setError(null);
+
+      const response = await fetch(`${BASE_URL}/todos/add`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          todo: text,
+          completed: false,
+          userId: USER_ID,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Erreur HTTP : ${response.status}`);
+      }
+
+      const data = await response.json();
+
+      const maxId = todos.reduce(
+        (max, todo) => Math.max(max, todo.id),
+        0
+      );
+
+      const newTodo = {
+        id: maxId + 1,
+        text: data.todo,
+        completed: data.completed,
+        isEditing: false,
+        userId: data.userId,
+      };
+
+      setTodos((prevTodos) => [...prevTodos, newTodo]);
+
+      return newTodo;
+
+    } catch (err) {
+      setError(err.message);
+      throw err;
+    }
+  };
+
   const updateTodo = async (id, updates) => {};
   const deleteTodo = async (id) => {};
   // TODO : Ajoutez les autres fonctions d'appels à l'API (voir la doc de l’API)
