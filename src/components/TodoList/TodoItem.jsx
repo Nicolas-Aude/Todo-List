@@ -6,7 +6,7 @@ import {
   TODO_ACTIONS
 } from "../../reducers/TodoReducer";
 import { TodoProvider } from "../../contexts/TodoContext";
-function TodoList() {
+function TodoItem({ todo }) {
     const [state, dispatch] = useReducer(
         todoReducer,
         todoInitialState
