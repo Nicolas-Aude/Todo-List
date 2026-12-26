@@ -40,5 +40,6 @@ const useTodoApi = () => {
 
   const addTodo = async (text) => {};
   const updateTodo = async (id, updates) => {};
+  const deleteTodo = async (id) => {};
   // TODO : Ajoutez les autres fonctions d'appels à l'API (voir la doc de l’API)
 };
