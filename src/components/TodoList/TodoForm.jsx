@@ -5,6 +5,9 @@ function TodoForm({ todo }) {
     const { actions } = useTodoContext();
     const [inputText, setInputText] = useState('');
     const handleSubmit = (e) => {
+        if (texte.trim().length === 0) {
+            return;
+        }
         e.preventDefault();
     };
 }
