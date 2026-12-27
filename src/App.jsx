@@ -7,10 +7,17 @@ import './App.css'
 import { TodoProvider } from "./contexts/TodoContext";
 import TodoList from "./components/TodoList/TodoList";
 
+import { Routes, Route, Navigate } from "react-router";
+import { PATHS } from "./paths";
+
 function App() {
   return (
     <TodoProvider>
-      <TodoList />
+      <Routes>
+        <Route path={PATHS.TODOS.href} element={<TodoList />} />
+        {/* Redirection de la racine vers /todos */}
+        <Route path="/" element={<Navigate to={PATHS.TODOS.href} replace />} />
+      </Routes>
     </TodoProvider>
   );
 }
