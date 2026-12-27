@@ -9,6 +9,8 @@ export const TODO_ACTIONS = {
      SET_FILTER: "SET_FILTER",
      SET_LOADING: "SET_LOADING",
      SET_ERROR: "SET_ERROR",
+     ARCHIVE: "ARCHIVE",
+     RESTORE: "RESTORE",
      // etc.
 };
 
