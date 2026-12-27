@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { useTodoContext } from "../../contexts/TodoContext";
+import { Trans, useLingui } from "@lingui/react/macro";
 
 function TodoForm() {
   const { state, actions } = useTodoContext();
