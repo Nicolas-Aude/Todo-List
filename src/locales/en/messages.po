@@ -27,6 +27,14 @@ msgstr "Edit"
 msgid "Ma Todo List"
 msgstr "My Todo List"
 
+#: src/components/TodoList/TodoList.jsx:23
+msgid "restantes"
+msgstr "remaining "
+
 #: src/components/TodoList/TodoItem.jsx:76
 msgid "Supprimer"
 msgstr "Delete"
+
+#: src/components/TodoList/TodoList.jsx:20
+msgid "tâches terminées"
+msgstr "tasks completed"

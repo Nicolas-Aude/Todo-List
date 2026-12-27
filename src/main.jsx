@@ -10,10 +10,12 @@ async function startApp() {
 
     createRoot(document.getElementById("root")).render(
       <StrictMode>
-        <I18nProvider i18n={i18n}>
-          <App />
-        </I18nProvider>
-      </StrictMode>
+        <HashRouter>
+          <I18nProvider i18n={i18n}>
+            <App />
+          </I18nProvider>
+        </HashRouter>
+      </StrictMode>,
     );
   } catch (error) {
     console.error("Erreur lors du chargement de Lingui :", error);

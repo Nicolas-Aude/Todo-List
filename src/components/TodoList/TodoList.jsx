@@ -17,10 +17,10 @@ function TodoList() {
       {/* Statistiques */}
       <div className="todo-stats">
         <p>
-          {stats.completed} / {stats.total} tâches terminées
+          {stats.completed} / {stats.total} <Trans>tâches terminées</Trans>
 
           {stats.active > 0 && (
-            <> • {stats.active} restantes</>
+            <> • {stats.active} <Trans>restantes</Trans></>
           )}
         </p>
       </div>

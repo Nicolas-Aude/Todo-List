@@ -1,1 +1,1 @@
-/*eslint-disable*/module.exports={messages:JSON.parse("{\"5qQosN\":[\"Delete\"],\"FmHHZC\":[\"My Todo List\"],\"YNznY8\":[\"Add\"],\"Z71Jer\":[\"Edit\"],\"stGqiz\":[\"Loading...\"],\"u7DL50\":[\"Add a new task...\"]}")};
+/*eslint-disable*/module.exports={messages:JSON.parse("{\"5qQosN\":[\"Delete\"],\"9eqdZd\":[\"remaining \"],\"FmHHZC\":[\"My Todo List\"],\"YNznY8\":[\"Add\"],\"Z71Jer\":[\"Edit\"],\"_tbyUi\":[\"tasks completed\"],\"stGqiz\":[\"Loading...\"],\"u7DL50\":[\"Add a new task...\"]}")};
