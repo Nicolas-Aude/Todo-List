@@ -197,6 +197,19 @@ export const TodoProvider = ({ children }) => {
         });
       }
     },
+    archiveTodo: (id) => {
+      dispatch({
+        type: TODO_ACTIONS.ARCHIVE,
+        payload: { id },
+      });
+    },
+
+    restoreTodo: (id) => {
+      dispatch({
+        type: TODO_ACTIONS.RESTORE,
+        payload: { id },
+      });
+    },
     // TODO: Ajoutez les autres méthodes pour les actions définies dans le reducer
   };
 
