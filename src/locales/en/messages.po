@@ -19,6 +19,10 @@ msgstr "Add a new task..."
 msgid "Chargement en cours..."
 msgstr "Loading..."
 
+#: src/components/Header/LangSelector.jsx:17
+msgid "Choisir la langue"
+msgstr "Choose language"
+
 #: src/components/TodoList/TodoItem.jsx:69
 msgid "Éditer"
 msgstr "Edit"
