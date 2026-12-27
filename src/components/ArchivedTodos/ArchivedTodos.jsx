@@ -30,8 +30,8 @@ function ArchivedTodos() {
       ) : (
         <ul>
           {archivedTodos.map((todo) => (
-            <li 
-              key={todo.id} 
+            <li
+              key={todo.id}
               className="todo-item"
             >
               <span
@@ -44,19 +44,21 @@ function ArchivedTodos() {
                 {todo.text}
               </span>
 
-              <button
-                className="todo-button edit-button"
-                onClick={() => actions.restoreTodo(todo.id)}
-              >
-                <Trans>Restaurer</Trans>
-              </button>
+              <div className="todo-actions">
+                <button
+                  className="todo-button edit-button"
+                  onClick={() => actions.restoreTodo(todo.id)}
+                >
+                  <Trans>Restaurer</Trans>
+                </button>
 
-              <button
-                className="todo-button edit-button"
-                onClick={() => actions.deleteTodo(todo.id)}
-              >
-                <Trans>Supprimer</Trans>
-              </button>
+                <button
+                  className="todo-button edit-button"
+                  onClick={() => actions.deleteTodo(todo.id)}
+                >
+                  <Trans>Supprimer</Trans>
+                </button>
+              </div>
             </li>
           ))}
         </ul>
