@@ -27,6 +27,10 @@ msgstr "Ajouter une nouvelle tâche..."
 msgid "Archiver"
 msgstr "Archiver"
 
+#: src/components/ArchivedTodos/ArchivedTodos.jsx:20
+msgid "Aucune tâche archivée."
+msgstr "Aucune tâche archivée."
+
 #: src/components/TodoList/TodoForm.jsx:40
 msgid "Chargement en cours..."
 msgstr "Chargement en cours..."
@@ -51,6 +55,15 @@ msgstr "Page introuvable"
 msgid "restantes"
 msgstr "restantes"
 
+#: src/components/ArchivedTodos/ArchivedTodos.jsx:39
+msgid "Restaurer"
+msgstr "Restaurer"
+
+#: src/components/ArchivedTodos/ArchivedTodos.jsx:15
+msgid "Retrouve ici tes tâches archivées."
+msgstr "Retrouve ici tes tâches archivées."
+
+#: src/components/ArchivedTodos/ArchivedTodos.jsx:45
 #: src/components/TodoList/TodoItem.jsx:76
 msgid "Supprimer"
 msgstr "Supprimer"
@@ -60,6 +73,7 @@ msgstr "Supprimer"
 msgid "Tâches"
 msgstr "Tâches"
 
+#: src/components/ArchivedTodos/ArchivedTodos.jsx:11
 #: src/components/Header/Navbar.jsx:119
 msgid "Tâches archivées"
 msgstr "Tâches archivées"
