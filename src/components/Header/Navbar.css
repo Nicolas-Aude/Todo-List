@@ -1,7 +1,28 @@
 .navbar {
   display: flex;
   align-items: center;
+  flex-direction: row;
+  width: auto;
+  flex: 1;
+}
+
+.navbar-container {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.navbar-menubar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
   gap: 1rem;
+}
+
+.navbar-item {
+  position: relative;
+  display: flex;
+  align-items: center;
 }
 
 .navbar-link,
@@ -14,11 +35,15 @@
   border: none;
   background: transparent;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .navbar-dropdown {
   position: absolute;
+  top: 100%;
+  left: 0;
   z-index: 10;
+  min-width: 180px;
   background: white;
   border: 1px solid #ddd;
   border-radius: 6px;
@@ -32,6 +57,21 @@
 }
 
 .navbar-dropdown-item {
+  display: block;
   padding: 0.5rem;
   text-decoration: none;
+}
+
+.navbar-link:hover,
+.navbar-button:hover,
+.navbar-dropdown-item:hover {
+  background-color: #f3f4f6;
+  border-radius: 6px;
+}
+
+.navbar-link:focus-visible,
+.navbar-button:focus-visible,
+.navbar-dropdown-item:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
 }

@@ -1,0 +1,10 @@
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1rem 2rem;
+  background-color: #66676b;
+  border-bottom: 1px solid #7e8085;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
