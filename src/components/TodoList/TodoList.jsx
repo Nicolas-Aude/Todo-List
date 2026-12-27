@@ -78,7 +78,9 @@ function TodoList() {
             </div>
           ) : todos.length === 0 ? (
             <div className="empty-state">
-              Aucune tâche dans cette catégorie.
+              <Trans>
+                Aucune tâche dans cette catégorie.
+              </Trans>
             </div>
           ) : (
             <ul>

@@ -13,7 +13,7 @@ msgid "Ma Todo List"
 msgstr "My Todo List"
 
 #. js-lingui-explicit-id
-#: src/components/ArchivedTodos/ArchivedTodos.jsx:10
+#: src/components/ArchivedTodos/ArchivedTodos.jsx:11
 msgid "Tâches archivées"
 msgstr "Archived Tasks"
 
@@ -21,7 +21,7 @@ msgstr "Archived Tasks"
 msgid "Accueil"
 msgstr "Homepage"
 
-#: src/components/TodoList/TodoList.jsx:56
+#: src/components/TodoList/TodoList.jsx:57
 msgid "Actives"
 msgstr "Actives"
 
@@ -33,7 +33,7 @@ msgstr "Add"
 msgid "Ajouter une nouvelle tâche..."
 msgstr "Add a new task..."
 
-#: src/App.jsx:19
+#: src/App.jsx:31
 msgid "Aller au contenu principal"
 msgstr "Skip to main content"
 
@@ -41,9 +41,13 @@ msgstr "Skip to main content"
 msgid "Archiver"
 msgstr "Archive"
 
-#: src/components/ArchivedTodos/ArchivedTodos.jsx:27
+#: src/components/ArchivedTodos/ArchivedTodos.jsx:28
 msgid "Aucune tâche archivée."
 msgstr "No archived tasks."
+
+#: src/components/TodoList/TodoList.jsx:81
+msgid "Aucune tâche dans cette catégorie."
+msgstr "No tasks in this category."
 
 #: src/components/TodoList/TodoForm.jsx:40
 msgid "Chargement en cours..."
@@ -58,7 +62,7 @@ msgstr "Choose language"
 msgid "Éditer"
 msgstr "Edit"
 
-#: src/components/TodoList/TodoList.jsx:25
+#: src/components/TodoList/TodoList.jsx:26
 msgid "Ma Todo List"
 msgstr "My Todo List"
 
@@ -66,19 +70,19 @@ msgstr "My Todo List"
 msgid "Page introuvable"
 msgstr "Page not found "
 
-#: src/components/TodoList/TodoList.jsx:33
+#: src/components/TodoList/TodoList.jsx:34
 msgid "restantes"
 msgstr "remaining "
 
-#: src/components/ArchivedTodos/ArchivedTodos.jsx:46
+#: src/components/ArchivedTodos/ArchivedTodos.jsx:52
 msgid "Restaurer"
 msgstr "Restore"
 
-#: src/components/ArchivedTodos/ArchivedTodos.jsx:22
+#: src/components/ArchivedTodos/ArchivedTodos.jsx:23
 msgid "Retrouve ici tes tâches archivées."
 msgstr "Find your archived tasks here"
 
-#: src/components/ArchivedTodos/ArchivedTodos.jsx:52
+#: src/components/ArchivedTodos/ArchivedTodos.jsx:59
 #: src/components/TodoList/TodoItem.jsx:81
 msgid "Supprimer"
 msgstr "Delete"
@@ -88,19 +92,19 @@ msgstr "Delete"
 msgid "Tâches"
 msgstr "Tasks"
 
-#: src/components/ArchivedTodos/ArchivedTodos.jsx:18
+#: src/components/ArchivedTodos/ArchivedTodos.jsx:19
 #: src/components/Header/Navbar.jsx:119
 msgid "Tâches archivées"
 msgstr "Archived tasks"
 
-#: src/components/TodoList/TodoList.jsx:30
+#: src/components/TodoList/TodoList.jsx:31
 msgid "tâches terminées"
 msgstr "tasks completed"
 
-#: src/components/TodoList/TodoList.jsx:65
+#: src/components/TodoList/TodoList.jsx:66
 msgid "Terminées"
 msgstr "Finished"
 
-#: src/components/TodoList/TodoList.jsx:47
+#: src/components/TodoList/TodoList.jsx:48
 msgid "Toutes"
 msgstr "All"
