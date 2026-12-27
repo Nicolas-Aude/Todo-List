@@ -14,7 +14,7 @@ function LangSelector() {
 
   return (
     <label>
-      <span className="sr-only"><Trans>Choisir la langue</Trans></span>
+      <label htmlFor="language-select"><Trans>Choisir la langue</Trans></label>
 
       <select
         value={locale}
