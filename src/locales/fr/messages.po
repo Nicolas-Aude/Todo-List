@@ -27,6 +27,10 @@ msgstr "Éditer"
 msgid "Ma Todo List"
 msgstr "Ma Todo List"
 
+#: src/components/ErrorPages/PageNotFound.jsx:7
+msgid "Page introuvable"
+msgstr "Page introuvable"
+
 #: src/components/TodoList/TodoList.jsx:23
 msgid "restantes"
 msgstr "restantes"
