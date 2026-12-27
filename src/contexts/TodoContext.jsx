@@ -216,28 +216,40 @@ export const TodoProvider = ({ children }) => {
   // Sélecteurs (computed values)
   const selectors = {
     getTodos: () => {
+      const activeTodos = state.todos.filter(
+        (todo) => !todo.archived
+      );
       switch (state.filter) {
         case "active":
-          return state.todos.filter((todo) => !todo.completed);
+          return activeTodos.filter((todo) => !todo.completed);
         case "completed":
-          return state.todos.filter((todo) => todo.completed);
+          return activeTodos.filter((todo) => todo.completed);
         default:
-          return state.todos;
+          return activeTodos;
       }
     },
+
+    getArchivedTodos: () => {
+      return state.todos.filter((todo) => todo.archived);
+    },
+
     getStats: () => {
-      const total = state.todos.length;
-      const completed = state.todos.filter(
+      const activeTodos = state.todos.filter(
+        (todo) => !todo.archived
+      );
+
+      const total = activeTodos.length;
+      const completed = activeTodos.filter(
         (todo) => todo.completed
       ).length;
-      const active = total - completed;
+
       return {
         total,
-        active,
+        active: total - completed,
         completed,
       };
     },
-  };
+};
 
   const value = {
     state,
