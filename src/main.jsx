@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App.jsx";
 import { i18n, I18nProvider, activate } from "./i18n";
+import { HashRouter } from "react-router";
 
 async function startApp() {
   try {
