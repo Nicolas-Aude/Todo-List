@@ -20,7 +20,12 @@ function App() {
         className="skip-link"
         onClick={(event) => {
           event.preventDefault();
-          document.getElementById("main-content")?.focus();
+
+          const mainContent = document.getElementById("main-content");
+
+          if (mainContent) {
+            mainContent.focus();
+          }
         }}
       >
         <Trans>Aller au contenu principal</Trans>
