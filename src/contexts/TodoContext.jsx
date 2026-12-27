@@ -21,29 +21,6 @@ const {
   refetch,
 } = useTodoApi();
 
-useEffect(() => {
-  dispatch({
-    type: TODO_ACTIONS.SET_TODOS,
-    payload: apiTodos,
-  });
-}, [apiTodos]);
-
-useEffect(() => {
-  dispatch({
-    type: TODO_ACTIONS.SET_LOADING,
-    payload: apiLoading,
-  });
-
-  dispatch({
-    type: TODO_ACTIONS.SET_ERROR,
-    payload: apiError,
-  });
-}, [apiLoading, apiError]);
-
-const startRequest = () => {
-  dispatch({ type: TODO_ACTIONS.SET_LOADING, payload: true });
-  dispatch({ type: TODO_ACTIONS.SET_ERROR, payload: null });
-};
 
 export const useTodoContext = () => {
   const context = useContext(TodoContext);
@@ -55,6 +32,29 @@ export const useTodoContext = () => {
 
 export const TodoProvider = ({ children }) => {
   const [state, dispatch] = useReducer(todoReducer, todoInitialState);
+  useEffect(() => {
+    dispatch({
+      type: TODO_ACTIONS.SET_TODOS,
+      payload: apiTodos,
+    });
+  }, [apiTodos]);
+
+  useEffect(() => {
+    dispatch({
+      type: TODO_ACTIONS.SET_LOADING,
+      payload: apiLoading,
+    });
+
+  dispatch({
+      type: TODO_ACTIONS.SET_ERROR,
+      payload: apiError,
+    });
+  }, [apiLoading, apiError]);
+
+  const startRequest = () => {
+    dispatch({ type: TODO_ACTIONS.SET_LOADING, payload: true });
+    dispatch({ type: TODO_ACTIONS.SET_ERROR, payload: null });
+  };
 
   // Action creators avec mise à jour optimiste
   const actions = {
