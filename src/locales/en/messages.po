@@ -33,6 +33,10 @@ msgstr "Add"
 msgid "Ajouter une nouvelle tâche..."
 msgstr "Add a new task..."
 
+#: src/App.jsx:19
+msgid "Aller au contenu principal"
+msgstr "Skip to main content"
+
 #: src/components/TodoList/TodoItem.jsx:89
 msgid "Archiver"
 msgstr "Archive"

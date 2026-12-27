@@ -13,13 +13,14 @@ function TodoList() {
   useEffect(() => {
     document.title = i18n._("Ma Todo List");
   }, [i18n]);
-  
+
   const { state, actions, selectors } = useTodoContext();
   const todos = selectors.getTodos();
   const stats = selectors.getStats();
 
   return (
-    <div className="todo-container">
+  <div className="todo-container">
+    <main id="main-content" tabIndex="-1">
 
       {/* Titre */}
       <h1><Trans>Ma Todo List</Trans></h1>
@@ -40,57 +41,58 @@ function TodoList() {
 
       {/* Filtres */}
       <div className="todo-filters">
-        <button
-          className={state.filter === "all" ? "active" : ""}
-          onClick={() => actions.setFilter("all")}
-        >
-          <Trans>
-            Toutes
-          </Trans>
-        </button>
+          <button
+            className={state.filter === "all" ? "active" : ""}
+            onClick={() => actions.setFilter("all")}
+          >
+            <Trans>
+              Toutes
+            </Trans>
+          </button>
 
-        <button
-          className={state.filter === "active" ? "active" : ""}
-          onClick={() => actions.setFilter("active")}
-        >
-          <Trans>
-            Actives
-          </Trans>
-        </button>
+          <button
+            className={state.filter === "active" ? "active" : ""}
+            onClick={() => actions.setFilter("active")}
+          >
+            <Trans>
+              Actives
+            </Trans>
+          </button>
 
-        <button
-          className={state.filter === "completed" ? "active" : ""}
-          onClick={() => actions.setFilter("completed")}
-        >
-          <Trans>
-            Terminées
-          </Trans>
-        </button>
-      </div>
+          <button
+            className={state.filter === "completed" ? "active" : ""}
+            onClick={() => actions.setFilter("completed")}
+          >
+            <Trans>
+              Terminées
+            </Trans>
+          </button>
+        </div>
 
-      {/* Liste des tâches */}
-      <div className="todo-list">
+        {/* Liste des tâches */}
+        <div className="todo-list">
 
-        {stats.total === 0 ? (
-          <div className="empty-state">
-            Aucune tâche pour le moment.
-          </div>
-        ) : todos.length === 0 ? (
-          <div className="empty-state">
-            Aucune tâche dans cette catégorie.
-          </div>
-        ) : (
-          <ul>
-            {todos.map((todo) => (
-              <TodoItem
-                key={todo.id}
-                todo={todo}
-              />
-            ))}
-          </ul>
-        )}
+          {stats.total === 0 ? (
+            <div className="empty-state">
+              Aucune tâche pour le moment.
+            </div>
+          ) : todos.length === 0 ? (
+            <div className="empty-state">
+              Aucune tâche dans cette catégorie.
+            </div>
+          ) : (
+            <ul>
+              {todos.map((todo) => (
+                <TodoItem
+                  key={todo.id}
+                  todo={todo}
+                />
+              ))}
+            </ul>
+          )}
 
-      </div>
+        </div>
+      </main>
     </div>
   );
 }

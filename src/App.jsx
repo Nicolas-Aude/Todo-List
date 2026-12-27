@@ -10,9 +10,21 @@ import { PATHS } from "./paths";
 
 import ArchivedTodos from "./components/ArchivedTodos/ArchivedTodos";
 
+import { Trans } from "@lingui/react/macro";
+
 function App() {
   return (
     <TodoProvider>
+      <a
+        href="#main-content"
+        className="skip-link"
+        onClick={(event) => {
+          event.preventDefault();
+          document.getElementById("main-content")?.focus();
+        }}
+      >
+        <Trans>Aller au contenu principal</Trans>
+      </a>
       <Header/>
       <Routes>
         <Route
