@@ -20,14 +20,12 @@ function TodoForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <><form onSubmit={handleSubmit}>
       <input
         type="text"
         value={inputText}
         onChange={(e) => setInputText(e.target.value)}
-        placeholder="Ajouter une nouvelle tâche..."
-      />
-
+        placeholder="Ajouter une nouvelle tâche..." />
       <button
         type="submit"
         disabled={inputText.trim() === ""}
@@ -35,7 +33,18 @@ function TodoForm() {
         Ajouter
       </button>
     </form>
-    
+    <div className="form-status">
+        {state.loading && (
+          <span>Chargement en cours...</span>
+        )}
+
+        {state.error !== null && (
+          <span className="error-message">
+            {state.error}
+          </span>
+        )}
+      
+    </div></>
   );
 }
 
