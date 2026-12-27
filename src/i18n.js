@@ -6,6 +6,13 @@ export async function activate(locale) {
 
   i18n.load(locale, messages);
   i18n.activate(locale);
+
+  document.documentElement.lang = locale;
+
+  document.title =
+    locale === "fr"
+      ? "Ma Todo List"
+      : "My Todo List";
 }
 
 export { i18n, I18nProvider };

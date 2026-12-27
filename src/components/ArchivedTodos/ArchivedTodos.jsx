@@ -1,7 +1,14 @@
 import { useTodoContext } from "../../contexts/TodoContext";
 import { Trans } from "@lingui/react/macro";
+import { useEffect } from "react";
+import { useLingui } from "@lingui/react";
 
 function ArchivedTodos() {
+  const { i18n } = useLingui();
+
+  useEffect(() => {
+    document.title = i18n._("Tâches archivées");
+  }, [i18n]);
   const { actions, selectors } = useTodoContext();
   const archivedTodos = selectors.getArchivedTodos();
 

@@ -4,10 +4,20 @@ import { Trans } from "@lingui/react/macro";
 import TodoItem from "./TodoItem";
 import TodoForm from "./TodoForm";
 
+import { useEffect } from "react";
+import { useLingui } from "@lingui/react";
+
 function TodoList() {
+  const { i18n } = useLingui();
+
+  useEffect(() => {
+    document.title = i18n._("Ma Todo List");
+  }, [i18n]);
+  
   const { state, actions, selectors } = useTodoContext();
   const todos = selectors.getTodos();
   const stats = selectors.getStats();
+
   return (
     <div className="todo-container">
 
