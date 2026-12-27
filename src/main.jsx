@@ -4,13 +4,20 @@ import "./index.css";
 import App from "./App.jsx";
 import { i18n, I18nProvider, activate } from "./i18n";
 
-activate("fr");
+async function startApp() {
+  try {
+    await activate("en");
 
-createRoot(document.getElementById("root")).render(
-  <StrictMode>
-    <I18nProvider i18n={i18n}>
-      <App />
-    </I18nProvider>
-  </StrictMode>,
-);
+    createRoot(document.getElementById("root")).render(
+      <StrictMode>
+        <I18nProvider i18n={i18n}>
+          <App />
+        </I18nProvider>
+      </StrictMode>
+    );
+  } catch (error) {
+    console.error("Erreur lors du chargement de Lingui :", error);
+  }
+}
 
+startApp();

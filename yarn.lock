@@ -465,7 +465,7 @@
   dependencies:
     "@lingui/conf" "6.13.0"
 
-"@lingui/babel-plugin-lingui-macro@6.13.0", "@lingui/babel-plugin-lingui-macro@^6.13.0":
+"@lingui/babel-plugin-lingui-macro@6.13.0":
   version "6.13.0"
   resolved "https://registry.yarnpkg.com/@lingui/babel-plugin-lingui-macro/-/babel-plugin-lingui-macro-6.13.0.tgz#5b599fd9f939fc0ec608a1908bb90f5b551e939a"
   integrity sha512-5SzW1Sm9m26kzA/PxvQT3L5TRyWCi3zj+vRUKOXnDoXpQsT/K5GbkU5bvhPRd+1pOC9e0kb0Pz3tzTtetVtZGw==

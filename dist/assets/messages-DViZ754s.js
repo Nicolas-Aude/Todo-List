@@ -1,0 +1,1 @@
+var e=JSON.parse(`{"YNznY8":["Ajouter"],"stGqiz":["Chargement en cours..."],"u7DL50":["Ajouter une nouvelle tâche..."]}`);export{e as messages};

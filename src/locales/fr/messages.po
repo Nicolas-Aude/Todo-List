@@ -6,3 +6,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 "Language: fr\n"
+
+#: src/components/TodoList/TodoForm.jsx:34
+msgid "Ajouter"
+msgstr "Ajouter"
+
+#: src/components/TodoList/TodoForm.jsx:27
+msgid "Ajouter une nouvelle tâche..."
+msgstr "Ajouter une nouvelle tâche..."
+
+#: src/components/TodoList/TodoForm.jsx:40
+msgid "Chargement en cours..."
+msgstr "Chargement en cours..."

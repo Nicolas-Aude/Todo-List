@@ -1,0 +1,1 @@
+/*eslint-disable*/module.exports={messages:JSON.parse("{\"YNznY8\":[\"Add\"],\"stGqiz\":[\"Loading...\"],\"u7DL50\":[\"Add a new task...\"]}")};
