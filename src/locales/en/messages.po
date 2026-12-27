@@ -7,6 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+#: src/components/Header/Navbar.jsx:106
+msgid "Accueil"
+msgstr "Homepage"
+
+#: src/components/TodoList/TodoList.jsx:46
+msgid "Actives"
+msgstr "Actives"
+
 #: src/components/TodoList/TodoForm.jsx:34
 msgid "Ajouter"
 msgstr "Add"
@@ -43,6 +51,23 @@ msgstr "remaining "
 msgid "Supprimer"
 msgstr "Delete"
 
+#: src/components/Header/Navbar.jsx:111
+#: src/components/Header/Navbar.jsx:115
+msgid "Tâches"
+msgstr "Tasks"
+
+#: src/components/Header/Navbar.jsx:119
+msgid "Tâches archivées"
+msgstr "Archived tasks"
+
 #: src/components/TodoList/TodoList.jsx:20
 msgid "tâches terminées"
 msgstr "tasks completed"
+
+#: src/components/TodoList/TodoList.jsx:55
+msgid "Terminées"
+msgstr "Finished"
+
+#: src/components/TodoList/TodoList.jsx:37
+msgid "Toutes"
+msgstr "All"

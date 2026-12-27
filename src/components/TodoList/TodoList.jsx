@@ -34,21 +34,27 @@ function TodoList() {
           className={state.filter === "all" ? "active" : ""}
           onClick={() => actions.setFilter("all")}
         >
-          Toutes
+          <Trans>
+            Toutes
+          </Trans>
         </button>
 
         <button
           className={state.filter === "active" ? "active" : ""}
           onClick={() => actions.setFilter("active")}
         >
-          Actives
+          <Trans>
+            Actives
+          </Trans>
         </button>
 
         <button
           className={state.filter === "completed" ? "active" : ""}
           onClick={() => actions.setFilter("completed")}
         >
-          Terminées
+          <Trans>
+            Terminées
+          </Trans>
         </button>
       </div>
 
