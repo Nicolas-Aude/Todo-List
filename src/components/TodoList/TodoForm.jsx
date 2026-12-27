@@ -5,7 +5,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 
 function TodoForm() {
   const { state, actions } = useTodoContext();
-
+  const { t } = useLingui();
   const [inputText, setInputText] = useState('');
 
   const handleSubmit = (e) => {
