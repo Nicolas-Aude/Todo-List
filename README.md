@@ -8,9 +8,23 @@ The learning objectives are:
     to manage loading and error states;
     to handle keyboard interactions for accessibility.
 
+# Getting started
 
+Compile and run the project
 
-## Student
+```bash
+yarn compile
+yarn dev
+```
+
+or
+
+```bash
+npm run compile
+npm run dev
+```
+
+# Student
 
 ```text
 Nicolas AUDE
