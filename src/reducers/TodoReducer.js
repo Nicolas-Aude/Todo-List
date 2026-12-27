@@ -105,6 +105,26 @@ export const todoReducer = (state, action) => {
         ...state,
         error: action.payload,
       };
+    
+    case TODO_ACTIONS.ARCHIVE:
+      return {
+        ...state,
+        todos: state.todos.map((todo) =>
+          todo.id === action.payload.id
+          ? { ...todo, archived: true }
+          : todo
+        ),
+      };
+
+    case TODO_ACTIONS.RESTORE:
+      return {
+        ...state,
+        todos: state.todos.map((todo) =>
+          todo.id === action.payload.id
+          ? { ...todo, archived: false }
+          : todo
+        ),
+      };
 
     default:
       return state;
