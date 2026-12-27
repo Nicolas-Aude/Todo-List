@@ -75,6 +75,13 @@ function TodoItem({ todo }) {
       >
         <Trans>Supprimer</Trans>
       </button>
+      {!todo.archived && (
+      <button
+        onClick={() => actions.archiveTodo(todo.id)}
+      >
+        <Trans>Archiver</Trans>
+      </button>
+)}
     </li>
   );
 }
