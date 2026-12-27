@@ -1,32 +1,47 @@
-import React, { createContext, useContext, useEffect, useReducer } from "react";
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useReducer,
+} from "react";
+
 import {
   TODO_ACTIONS,
   todoReducer,
   initialState as todoInitialState,
 } from "../reducers/TodoReducer";
-import useTodoApi, { USER_ID } from "../hooks/useTodoApi";
+
+import useTodoApi from "../hooks/useTodoApi";
 
 const TodoContext = createContext();
 
 export const useTodoContext = () => {
   const context = useContext(TodoContext);
+
   if (!context) {
     throw new Error("useTodoContext must be used within TodoProvider");
   }
+
   return context;
 };
 
 export const TodoProvider = ({ children }) => {
-  const [state, dispatch] = useReducer(todoReducer, todoInitialState);
+  const [state, dispatch] = useReducer(
+    todoReducer,
+    todoInitialState
+  );
+
   const {
     todos: apiTodos,
     loading: apiLoading,
     error: apiError,
-    addTodo,
-    updateTodo,
-    deleteTodo,
-    refetch,
+    addTodo: apiAddTodo,
+    updateTodo: apiUpdateTodo,
+    deleteTodo: apiDeleteTodo,
+    fetchTodos: refetch,
   } = useTodoApi();
+
+  // Synchroniser les todos
   useEffect(() => {
     dispatch({
       type: TODO_ACTIONS.SET_TODOS,
@@ -40,7 +55,7 @@ export const TodoProvider = ({ children }) => {
       payload: apiLoading,
     });
 
-  dispatch({
+    dispatch({
       type: TODO_ACTIONS.SET_ERROR,
       payload: apiError,
     });
