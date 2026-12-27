@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { activate, i18n } from "../../i18n";
 import { Trans, useLingui } from "@lingui/react/macro";
+import { t } from "@lingui/core/macro";
 
 function LangSelector() {
   const [locale, setLocale] = useState(i18n.locale);
@@ -19,7 +20,7 @@ function LangSelector() {
       <select
         value={locale}
         onChange={handleLanguageChange}
-        aria-label="Choisir la langue"
+        aria-label={t`Choisir la langue`}
       >
         <option value="fr">Français</option>
         <option value="en">English</option>

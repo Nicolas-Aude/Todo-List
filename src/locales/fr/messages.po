@@ -23,7 +23,7 @@ msgstr "Ajouter"
 msgid "Ajouter une nouvelle tâche..."
 msgstr "Ajouter une nouvelle tâche..."
 
-#: src/components/TodoList/TodoItem.jsx:82
+#: src/components/TodoList/TodoItem.jsx:89
 msgid "Archiver"
 msgstr "Archiver"
 
@@ -35,11 +35,12 @@ msgstr "Aucune tâche archivée."
 msgid "Chargement en cours..."
 msgstr "Chargement en cours..."
 
-#: src/components/Header/LangSelector.jsx:17
+#: src/components/Header/LangSelector.jsx:18
+#: src/components/Header/LangSelector.jsx:23
 msgid "Choisir la langue"
 msgstr "Choisir la langue"
 
-#: src/components/TodoList/TodoItem.jsx:69
+#: src/components/TodoList/TodoItem.jsx:73
 msgid "Éditer"
 msgstr "Éditer"
 
@@ -64,7 +65,7 @@ msgid "Retrouve ici tes tâches archivées."
 msgstr "Retrouve ici tes tâches archivées."
 
 #: src/components/ArchivedTodos/ArchivedTodos.jsx:45
-#: src/components/TodoList/TodoItem.jsx:76
+#: src/components/TodoList/TodoItem.jsx:81
 msgid "Supprimer"
 msgstr "Supprimer"
 
