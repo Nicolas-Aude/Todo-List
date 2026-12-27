@@ -101,13 +101,22 @@ export const TodoProvider = ({ children }) => {
         },
       });
     },
-    toggleTodo: (id) => {
-      dispatch({
-        type: TODO_ACTIONS.TOGGLE,
-        payload: {
-          id,
-        },
-      });
+    deleteTodo: async (id) => {
+      startRequest();
+      try {
+        await apiDeleteTodo(id);
+        dispatch({
+          type: TODO_ACTIONS.DELETE,
+          payload: { id },
+        });
+      } catch (error) {
+        handleError(error);
+      } finally {
+        dispatch({
+          type: TODO_ACTIONS.SET_LOADING,
+          payload: false,
+        });
+      }
     },
     startEditTodo: (id) => {
       dispatch({
