@@ -56,6 +56,18 @@ export const TodoProvider = ({ children }) => {
     dispatch({ type: TODO_ACTIONS.SET_ERROR, payload: null });
   };
 
+  const handleError = (error) => {
+    dispatch({
+      type: TODO_ACTIONS.SET_TODOS,
+      payload: apiTodos,
+    });
+
+    dispatch({
+      type: TODO_ACTIONS.SET_ERROR,
+      payload: error.message,
+    });
+  };
+  
   // Action creators avec mise à jour optimiste
   const actions = {
     addTodo: (text) => {
