@@ -87,15 +87,8 @@ export const TodoProvider = ({ children }) => {
         });
       }
     },
-    updateTodo: (id, text) => {
-      dispatch({
-        type: TODO_ACTIONS.UPDATE,
-        payload: {
-          id,
-          text,
-          isEditing: false,
-        },
-      });
+    updateTodo: async (id, text) => {
+      await actions.saveTodo(id, text);
     },
     deleteTodo: (id) => {
       dispatch({
@@ -142,15 +135,32 @@ export const TodoProvider = ({ children }) => {
         payload: filter,
       });
     },
-    saveTodo: (id, text) => {
-      dispatch({
-        type: TODO_ACTIONS.UPDATE,
-        payload: {
-          id,
+    saveTodo: async (id, text) => {
+      startRequest();
+      try {
+        const currentTodo = state.todos.find((todo) => todo.id === id);
+
+        const updatedTodo = await apiUpdateTodo(id, {
           text,
-          isEditing: false,
-        },
-      });
+          completed: currentTodo?.completed ?? false,
+        });
+        dispatch({
+          type: TODO_ACTIONS.UPDATE,
+          payload: {
+            ...updatedTodo,
+            id,
+            text,
+            isEditing: false,
+          },
+        });
+      } catch (error) {
+        handleError(error);
+      } finally {
+        dispatch({
+          type: TODO_ACTIONS.SET_LOADING,
+          payload: false,
+        });
+      }
     },
     // TODO: Ajoutez les autres méthodes pour les actions définies dans le reducer
   };
