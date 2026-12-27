@@ -91,6 +91,18 @@ export const todoReducer = (state, action) => {
         ...state,
         filter: action.payload,
       };
+    
+    case TODO_ACTIONS.SET_LOADING:
+      return {
+        ...state,
+        loading: action.payload,
+       };
+
+    case TODO_ACTIONS.SET_ERROR:
+      return {
+        ...state,
+        error: action.payload,
+      };
 
     default:
       return state;
