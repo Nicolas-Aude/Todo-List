@@ -108,13 +108,31 @@ export const TodoProvider = ({ children }) => {
         });
       }
     },
-    toggleTodo: (id) => {
-      dispatch({
-        type: TODO_ACTIONS.TOGGLE,
-        payload: {
-          id,
-        },
-      });
+    toggleTodo: async (id) => {
+      startRequest();
+      try {
+        const currentTodo = state.todos.find((todo) => todo.id === id);
+        if (!currentTodo) return;
+        const updatedTodo = await apiUpdateTodo(id, {
+          text: currentTodo.text,
+          completed: !currentTodo.completed,
+        });
+        dispatch({
+          type: TODO_ACTIONS.UPDATE,
+          payload: {
+            ...updatedTodo,
+            id,
+            completed: !currentTodo.completed,
+          },
+        });
+      } catch (error) {
+        handleError(error);
+      } finally {
+        dispatch({
+          type: TODO_ACTIONS.SET_LOADING,
+          payload: false,
+        });
+      }
     },
     startEditTodo: (id) => {
       dispatch({
