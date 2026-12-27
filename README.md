@@ -29,6 +29,12 @@ npm run compile
 npm run dev
 ```
 
+# Bugs or Todo
+
+A shortcut to the main content has been added. You can make it appear by pressing the Tab key. However, when NVDA is running, pressing Tab takes you directly to the shortcut that leads to the home page.
+
+To make the code cleaner, it would be a good idea to add variables to the CSS files. However, I chose to prioritize everything that was explicitly mentioned in the requirements.
+
 # Student
 
 ```text
