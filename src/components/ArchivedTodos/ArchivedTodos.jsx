@@ -2,6 +2,7 @@ import { useTodoContext } from "../../contexts/TodoContext";
 import { Trans } from "@lingui/react/macro";
 import { useEffect } from "react";
 import { useLingui } from "@lingui/react";
+import "./ArchivedTodos.css";
 
 function ArchivedTodos() {
   const { i18n } = useLingui();
@@ -29,7 +30,10 @@ function ArchivedTodos() {
       ) : (
         <ul>
           {archivedTodos.map((todo) => (
-            <li key={todo.id}>
+            <li 
+              key={todo.id} 
+              className="todo-item"
+            >
               <span
                 style={{
                   textDecoration: todo.completed
@@ -41,12 +45,14 @@ function ArchivedTodos() {
               </span>
 
               <button
+                className="todo-button edit-button"
                 onClick={() => actions.restoreTodo(todo.id)}
               >
                 <Trans>Restaurer</Trans>
               </button>
 
               <button
+                className="todo-button edit-button"
                 onClick={() => actions.deleteTodo(todo.id)}
               >
                 <Trans>Supprimer</Trans>
