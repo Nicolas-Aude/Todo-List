@@ -18,3 +18,15 @@ msgstr "Ajouter une nouvelle tâche..."
 #: src/components/TodoList/TodoForm.jsx:40
 msgid "Chargement en cours..."
 msgstr "Chargement en cours..."
+
+#: src/components/TodoList/TodoItem.jsx:69
+msgid "Éditer"
+msgstr "Éditer"
+
+#: src/components/TodoList/TodoList.jsx:15
+msgid "Ma Todo List"
+msgstr "Ma Todo List"
+
+#: src/components/TodoList/TodoItem.jsx:76
+msgid "Supprimer"
+msgstr "Supprimer"

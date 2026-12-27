@@ -1,5 +1,6 @@
 
 import { useTodoContext } from "../../contexts/TodoContext";
+import { Trans } from "@lingui/react/macro";
 import TodoItem from "./TodoItem";
 import TodoForm from "./TodoForm";
 
@@ -11,7 +12,7 @@ function TodoList() {
     <div className="todo-container">
 
       {/* Titre */}
-      <h1>Ma Todo List</h1>
+      <h1><Trans>Ma Todo List</Trans></h1>
 
       {/* Statistiques */}
       <div className="todo-stats">
