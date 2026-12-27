@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useTodoContext } from "../../contexts/TodoContext";
 
 function TodoForm() {
-  const { actions } = useTodoContext();
+  const { state, actions } = useTodoContext();
 
   const [inputText, setInputText] = useState('');
 
