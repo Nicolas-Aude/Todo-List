@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useTodoContext } from "../../contexts/TodoContext";
+import { Trans } from "@lingui/react/macro";
 function TodoItem({ todo }) {
   const { actions } = useTodoContext();
 
@@ -65,14 +66,14 @@ function TodoItem({ todo }) {
         <button
           onClick={() => actions.startEditTodo(todo.id)}
         >
-          Éditer
+          <Trans>Éditer</Trans>
         </button>
       )}
 
       <button
         onClick={() => actions.deleteTodo(todo.id)}
       >
-        Supprimer
+        <Trans>Supprimer</Trans>
       </button>
     </li>
   );
