@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useTodoContext } from "../../contexts/TodoContext";
 import { Trans } from "@lingui/react/macro";
+import "./TodoItem.css";
 function TodoItem({ todo }) {
   const { actions } = useTodoContext();
 
@@ -33,56 +34,63 @@ function TodoItem({ todo }) {
   };
 
   return (
-    <li>
+<li className="todo-item">
+  <input
+    className="todo-checkbox"
+    type="checkbox"
+    checked={todo.completed}
+    onChange={() => actions.toggleTodo(todo.id)}
+    aria-label={`Terminer ${todo.text}`}
+  />
+
+  <div className="todo-content">
+    {todo.isEditing ? (
       <input
-        type="checkbox"
-        checked={todo.completed}
-        onChange={() => actions.toggleTodo(todo.id)}
+        className="todo-edit-input"
+        type="text"
+        value={editText}
+        onChange={(e) => setEditText(e.target.value)}
+        onKeyDown={handleKeyPress}
+        onBlur={handleSave}
+        autoFocus
       />
-
-      {todo.isEditing ? (
-        <input
-          type="text"
-          value={editText}
-          onChange={(e) => setEditText(e.target.value)}
-          onKeyDown={handleKeyPress}
-          onBlur={handleSave}
-          autoFocus
-        />
-      ) : (
-        <span
-          onDoubleClick={() => actions.startEditTodo(todo.id)}
-          style={{
-            textDecoration: todo.completed
-              ? "line-through"
-              : "none",
-          }}
-        >
-          {todo.text}
-        </span>
-      )}
-
-      {!todo.isEditing && (
-        <button
-          onClick={() => actions.startEditTodo(todo.id)}
-        >
-          <Trans>Éditer</Trans>
-        </button>
-      )}
-
-      <button
-        onClick={() => actions.deleteTodo(todo.id)}
+    ) : (
+      <span
+        className={`todo-text ${todo.completed ? "completed" : ""}`}
+        onDoubleClick={() => actions.startEditTodo(todo.id)}
       >
-        <Trans>Supprimer</Trans>
-      </button>
-      {!todo.archived && (
+        {todo.text}
+      </span>
+    )}
+  </div>
+
+  <div className="todo-actions">
+    {!todo.isEditing && (
       <button
+        className="todo-button edit-button"
+        onClick={() => actions.startEditTodo(todo.id)}
+      >
+        <Trans>Éditer</Trans>
+      </button>
+    )}
+
+    <button
+      className="todo-button delete-button"
+      onClick={() => actions.deleteTodo(todo.id)}
+    >
+      <Trans>Supprimer</Trans>
+    </button>
+
+    {!todo.archived && (
+      <button
+        className="todo-button archive-button"
         onClick={() => actions.archiveTodo(todo.id)}
       >
         <Trans>Archiver</Trans>
       </button>
-)}
-    </li>
+    )}
+  </div>
+</li>
   );
 }
 
