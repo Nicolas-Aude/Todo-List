@@ -1,10 +1,10 @@
 import React, { useState, useRef, useEffect } from "react";
-import { ArchiveX, ChevronDown, ListCheck } from "lucide-react";
-import { msg } from "@lingui/macro";
+import { Home, ChevronDown, ListCheck } from "lucide-react";
+import { msg } from "@lingui/core/macro";
 import "./Navbar.css";
 import { useLingui } from "@lingui/react";
 import { NavLink } from "react-router";
-import { PATHS } from "../../Paths";
+import { PATHS } from "../../paths";
 
 function RegularMenuItem({ item, handleKeyDown }) {
   return (
@@ -31,6 +31,7 @@ function DropdownMenuItem({
   return (
     <>
       <button
+        id={`menu-button-${item.id}`}
         data-item-id={item.id}
         className="navbar-button"
         role="menuitem"
@@ -120,28 +121,135 @@ export default function Navbar() {
       ],
     },
   ];
-  // ⚠️ À COMPLÉTER : Navigation clavier principale
   const handleKeyDown = (event, itemId, hasChildren = false) => {
-    // TODO: Implémentez la logique de navigation clavier
-    // Gérer : ArrowRight, ArrowLeft, ArrowDown, Enter, Space, Escape
-    console.log("TODO: Implémenter handleKeyDown", {
-      event,
-      itemId,
-      hasChildren,
-    });
-  };
+    const currentIndex = navItems.findIndex(
+        (item) => item.id === itemId
+    );
 
-  // ⚠️ À COMPLÉTER : Navigation clavier dans les sous-menus
-  const handleSubmenuKeyDown = (event, parentId, children, currentIndex) => {
-    // TODO: Implémentez la logique de navigation dans les sous-menus
-    // Gérer : ArrowDown, ArrowUp, ArrowLeft, Escape, Tab
-    console.log("TODO: Implémenter handleSubmenuKeyDown", {
-      event,
-      parentId,
-      children,
-      currentIndex,
-    });
-  };
+    switch (event.key) {
+        case "ArrowRight": {
+        event.preventDefault();
+
+        const nextIndex =
+            currentIndex < navItems.length - 1 ? currentIndex + 1 : 0;
+
+        const nextItem = menubarRef.current?.querySelector(
+            `[data-item-id="${navItems[nextIndex].id}"]`
+        );
+
+        nextItem?.focus();
+        break;
+        }
+
+        case "ArrowLeft": {
+        event.preventDefault();
+
+        const previousIndex =
+            currentIndex > 0 ? currentIndex - 1 : navItems.length - 1;
+
+        const previousItem = menubarRef.current?.querySelector(
+            `[data-item-id="${navItems[previousIndex].id}"]`
+        );
+
+        previousItem?.focus();
+        break;
+        }
+
+        case "ArrowDown":
+        if (hasChildren) {
+            event.preventDefault();
+
+            setActiveDropdown(itemId);
+
+            setTimeout(() => {
+            const firstSubmenuItem = document.querySelector(
+                `[data-submenu="${itemId}"] [role="menuitem"]`
+            );
+
+            firstSubmenuItem?.focus();
+            }, 0);
+        }
+        break;
+
+        case "Enter":
+        case " ":
+        if (hasChildren) {
+            event.preventDefault();
+
+            setActiveDropdown(
+            activeDropdown === itemId ? null : itemId
+            );
+        }
+        break;
+
+        case "Escape":
+        event.preventDefault();
+        setActiveDropdown(null);
+        break;
+
+        default:
+        break;
+    }
+    };
+
+    const handleSubmenuKeyDown = (
+    event,
+    parentId,
+    children,
+    currentIndex
+    ) => {
+    switch (event.key) {
+        case "ArrowDown": {
+        event.preventDefault();
+
+        const nextIndex =
+            currentIndex < children.length - 1 ? currentIndex + 1 : 0;
+
+        const nextItem = document.querySelector(
+            `[data-submenu="${parentId}"] [data-submenu-index="${nextIndex}"]`
+        );
+
+        nextItem?.focus();
+        break;
+        }
+
+        case "ArrowUp": {
+        event.preventDefault();
+
+        const previousIndex =
+            currentIndex > 0 ? currentIndex - 1 : children.length - 1;
+
+        const previousItem = document.querySelector(
+            `[data-submenu="${parentId}"] [data-submenu-index="${previousIndex}"]`
+        );
+
+        previousItem?.focus();
+        break;
+        }
+
+        case "ArrowLeft":
+        case "Escape": {
+        event.preventDefault();
+
+        setActiveDropdown(null);
+
+        const parentItem = menubarRef.current?.querySelector(
+            `[data-item-id="${parentId}"]`
+        );
+
+        parentItem?.focus();
+        break;
+        }
+
+        case "Tab":
+        setActiveDropdown(null);
+        // On laisse le navigateur gérer le déplacement du focus.
+        break;
+
+        default:
+        break;
+    }
+    };
 
   // Fermeture des menus au clic extérieur
   useEffect(() => {

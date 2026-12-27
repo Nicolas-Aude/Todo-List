@@ -1,10 +1,10 @@
-// import Navbar from "./Navbar";
+import Navbar from "./Navbar";
 import LangSelector from "./LangSelector";
 
 function Header() {
   return (
     <header>
-      {/* <Navbar /> */}
+      <Navbar />
       <LangSelector />
     </header>
   );
