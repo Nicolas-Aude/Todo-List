@@ -4,23 +4,9 @@ import {
   todoReducer,
   initialState as todoInitialState,
 } from "../reducers/TodoReducer";
-import {
-  USER_ID,
-  useTodoApi,
-} from "../hooks/useTodoApi";
+import useTodoApi, { USER_ID } from "../hooks/useTodoApi";
 
 const TodoContext = createContext();
-
-const {
-  todos: apiTodos,
-  loading: apiLoading,
-  error: apiError,
-  addTodo,
-  updateTodo,
-  deleteTodo,
-  refetch,
-} = useTodoApi();
-
 
 export const useTodoContext = () => {
   const context = useContext(TodoContext);
@@ -32,6 +18,15 @@ export const useTodoContext = () => {
 
 export const TodoProvider = ({ children }) => {
   const [state, dispatch] = useReducer(todoReducer, todoInitialState);
+  const {
+    todos: apiTodos,
+    loading: apiLoading,
+    error: apiError,
+    addTodo,
+    updateTodo,
+    deleteTodo,
+    refetch,
+  } = useTodoApi();
   useEffect(() => {
     dispatch({
       type: TODO_ACTIONS.SET_TODOS,
