@@ -8,8 +8,11 @@ import React, {
 import {
   TODO_ACTIONS,
   todoReducer,
-  initialState as todoInitialState,
 } from "../reducers/TodoReducer";
+
+import {
+  initialState as todoInitialState
+} from "../hooks/useReducer.js"
 
 import useTodoApi from "../hooks/useTodoApi";
 
