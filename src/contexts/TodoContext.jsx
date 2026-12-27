@@ -67,19 +67,25 @@ export const TodoProvider = ({ children }) => {
       payload: error.message,
     });
   };
-  
+
   // Action creators avec mise à jour optimiste
   const actions = {
-    addTodo: (text) => {
-      dispatch({
-        type: TODO_ACTIONS.ADD,
-        payload: {
-          id: Date.now(),
-          text,
-          isEditing: false,
-          completed: false,
-        },
-      });
+    addTodo: async (text) => {
+      startRequest();
+      try {
+        const newTodo = await apiAddTodo(text);
+        dispatch({
+          type: TODO_ACTIONS.ADD,
+          payload: newTodo,
+        });
+      } catch (error) {
+        handleError(error);
+      } finally {
+        dispatch({
+          type: TODO_ACTIONS.SET_LOADING,
+          payload: false,
+        });
+      }
     },
     updateTodo: (id, text) => {
       dispatch({
