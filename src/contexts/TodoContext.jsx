@@ -90,21 +90,11 @@ export const TodoProvider = ({ children }) => {
     updateTodo: async (id, text) => {
       await actions.saveTodo(id, text);
     },
-    deleteTodo: (id) => {
-      dispatch({
-        type: TODO_ACTIONS.DELETE,
-        payload: {
-          id,
-          text:null,
-          isEditing: false,
-          completed: false,
-        },
-      });
-    },
     deleteTodo: async (id) => {
       startRequest();
       try {
         await apiDeleteTodo(id);
+
         dispatch({
           type: TODO_ACTIONS.DELETE,
           payload: { id },
@@ -117,6 +107,14 @@ export const TodoProvider = ({ children }) => {
           payload: false,
         });
       }
+    },
+    toggleTodo: (id) => {
+      dispatch({
+        type: TODO_ACTIONS.TOGGLE,
+        payload: {
+          id,
+        },
+      });
     },
     startEditTodo: (id) => {
       dispatch({
