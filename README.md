@@ -2,6 +2,8 @@
 
 ## Student
 
+```text
 Nicolas AUDE
 
 nicolas.aude@ecole.ensicaen.fr
+```
