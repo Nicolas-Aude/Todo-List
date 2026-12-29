@@ -35,14 +35,3 @@ A shortcut to the main content has been added. You can make it appear by pressin
 
 To make the code cleaner, it would be a good idea to add variables to the CSS files. However, I chose to prioritize everything that was explicitly mentioned in the requirements.
 
-# Student
-
-```text
-Nicolas AUDE
-
-nicolas.aude@ecole.ensicaen.fr
-
-gitlab.ecole.ensicaen.fr/aude/tp-front-end
-
-github.com/Nicolas-Aude/Todo-List
-```
